@@ -8,12 +8,12 @@ Compare paired baseline and candidate scores by observation ID before writing an
 
 ## How do I try the example?
 
-Open the demo, select **Load example**, then **Compare observations**. The sample pairs by ID even though row order changes and reports a mean paired change of +0.5000.
+Open the demo, select **Load example**, then **Compare observations**. The sample pairs by ID even though row order changes and reports a mean and median paired change of +0.5000.
 
 ## Features
 
 - Matches by ID and flags duplicate or mismatched observations.
-- Reports paired differences, both mean scores, and increase/decrease counts.
+- Reports paired differences, both mean scores, the mean and median paired change, and increase/decrease counts.
 - Local processing and Markdown export with no sign-in.
 
 ## How do I run my own copy?
@@ -21,6 +21,8 @@ Open the demo, select **Load example**, then **Compare observations**. The sampl
 Use this GitHub template and clone your copy. Run `npm run build` using Node.js 24 and serve `out/` with any static server. There are no runtime packages.
 
 ## FAQ
+
+**What does median paired change mean?** It is the middle paired difference once all differences are sorted from smallest to largest. With an even number of pairs it is the average of the two middle differences. It describes a typical pair and is not pulled by one unusually large or small difference, unlike the mean.
 
 **What are the limits?** Descriptive only. It does not infer statistical significance, fix biased samples, or decide whether a higher value is better.
 

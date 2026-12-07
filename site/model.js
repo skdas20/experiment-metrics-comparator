@@ -11,6 +11,11 @@ function parse(input,label){
  return values;
 }
 const mean=(values)=>values.reduce((total,value)=>total+value,0)/values.length;
+const median=(values)=>{
+ const sorted=[...values].sort((a,b)=>a-b);
+ const mid=Math.floor(sorted.length/2);
+ return sorted.length%2 ? sorted[mid] : (sorted[mid-1]+sorted[mid])/2;
+};
 const signed=(value)=>(value>0?'+':'')+value.toFixed(4);
 export function analyze([before,after]) {
  const baseline=parse(before,'Baseline');
@@ -19,7 +24,7 @@ export function analyze([before,after]) {
  const pairs=[...baseline.entries()].map(([id,value])=>({id,delta:candidate.get(id)-value}));
  const diffs=pairs.map((item)=>item.delta);
  return ['# Paired score comparison','',`Pairs: ${pairs.length}`,`Baseline mean: ${mean([...baseline.values()]).toFixed(4)}`,
- `Candidate mean: ${mean([...candidate.values()]).toFixed(4)}`,`Mean paired change: ${signed(mean(diffs))}`,'',
+ `Candidate mean: ${mean([...candidate.values()]).toFixed(4)}`,`Mean paired change: ${signed(mean(diffs))}`,`Median paired change: ${signed(median(diffs))}`,'',
  `Increased: ${diffs.filter((d)=>d>0).length}, decreased: ${diffs.filter((d)=>d<0).length}, unchanged: ${diffs.filter((d)=>d===0).length}`,'',
  ...pairs.map(({id,delta})=>`- \`${id}\`: ${signed(delta)}`),''].join('\n');
 }
